@@ -7,8 +7,10 @@
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const INPUT_DIR = '/input';
-const OUTPUT_DIR = '/output';
+// On the process driver the mounts stand in as environment paths; in the
+// grading container they are /input and /output themselves.
+const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR || '/input';
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 // byte -> letter index 0..25, -1 for every separator. Built once per process.
 const LETTER = new Int8Array(256).fill(-1);
